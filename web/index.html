@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Kalkulator Sederhana</title>
+<style>
+  body { font-family: Arial; background: #f0f0f0; display: flex; justify-content: center; padding-top: 50px; }
+  .kotak { background: white; padding: 20px; border-radius: 15px; width: 280px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+  h2 { text-align: center; }
+  #layar { width: 100%; padding: 12px; font-size: 22px; text-align: right; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+  .tombol { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  button { padding: 15px; font-size: 18px; border: none; border-radius: 8px; cursor: pointer; background: #eee; }
+  button:hover { background: #ddd; }
+  .sama-dengan { background: #4CAF50; color: white; grid-column: span 2; }
+  .hapus { background: #ff5252; color: white; }
+</style>
+</head>
+<body>
+
+<div class="kotak">
+  <h2>Kalkulator 🧮</h2>
+  <input type="text" id="layar" readonly placeholder="0">
+  <div class="tombol">
+    <button class="hapus" onclick="hapusSemua()">C</button>
+    <button onclick="tambah('(')">(</button>
+    <button onclick="tambah(')')">)</button>
+    <button onclick="tambah('/')">/</button>
+
+    <button onclick="tambah('7')">7</button>
+    <button onclick="tambah('8')">8</button>
+    <button onclick="tambah('9')">9</button>
+    <button onclick="tambah('*')">x</button>
+
+    <button onclick="tambah('4')">4</button>
+    <button onclick="tambah('5')">5</button>
+    <button onclick="tambah('6')">6</button>
+    <button onclick="tambah('-')">-</button>
+
+    <button onclick="tambah('1')">1</button>
+    <button onclick="tambah('2')">2</button>
+    <button onclick="tambah('3')">3</button>
+    <button onclick="tambah('+')">+</button>
+
+    <button onclick="tambah('0')">0</button>
+    <button onclick="tambah('.')">.</button>
+    <button class="sama-dengan" onclick="hitung()">=</button>
+  </div>
+</div>
+
+<script>
+  let layar = document.getElementById("layar");
+
+  function tambah(angka) {
+    layar.value += angka;
+  }
+
+  function hapusSemua() {
+    layar.value = "";
+  }
+
+  function hitung() {
+    try {
+      layar.value = eval(layar.value);
+    } catch {
+      layar.value = "Error";
+    }
+  }
+</script>
+
+</body>
+</html>
